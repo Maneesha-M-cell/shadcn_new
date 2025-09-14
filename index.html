@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced React Component Libraries | Shadcn UI Ecosystem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <style>
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #38bdf8;
+            --background: #f4f6fa;
+            --foreground: #222e3a;
+            --muted: #7b8794;
+            --card: #fff;
+            --border: #d1d5db;
+            --radius: 0.7rem;
+            --success: #22c55e;
+            --warning: #fbbf24;
+            --error: #ef4444;
+            --transition: all 0.25s cubic-bezier(.4,0,.2,1);
+            --shadow: 0 2px 8px 0 rgba(34,46,58,0.06);
+            --shadow-lg: 0 8px 24px 0 rgba(34,46,58,0.10);
+            --gradient: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .dark {
+            --background: #181f2a;
+            --foreground: #f4f6fa;
+            --muted: #a0aec0;
+            --card: #232c3b;
+            --border: #2d3748;
+            --shadow: 0 2px 8px 0 rgba(34,46,58,0.18);
+            --shadow-lg: 0 8px 24px 0 rgba(34,46,58,0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header with glassmorphism effect */
+
+        header {
+            background: rgba(255,255,255,0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px 0 rgba(34,46,58,0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .dark header {
+            background: rgba(24,31,42,0.97);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo:hover {
+            color: var(--primary-dark);
+            text-shadow: 0 2px 8px rgba(37,99,235,0.08);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--foreground);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--foreground);
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Hero section with animated gradient */
+
+        .hero {
+            text-align: center;
+            padding: 7rem 0 5rem;
+            max-width: 820px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120vw;
+            height: 100%;
+            background: repeating-linear-gradient(135deg, #e0e7ef 0 2px, transparent 2px 40px);
+            opacity: 0.25;
+            z-index: -2;
+        }
+
+        .dark .hero::before {
+            background: repeating-linear-gradient(135deg, #232c3b 0 2px, transparent 2px 40px);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.18rem;
+            color: var(--muted);
+            margin-bottom: 2.2rem;
+            font-weight: 500;
+            animation: fadeInUp 1s ease;
+        }
+
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.7rem;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.01em;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats section with animated counters */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 5rem 0;
+        }
+
+
+        .stat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            opacity: 0.12;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+
+        .stat-number {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Features section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 5rem 0;
+        }
+
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background-color: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            opacity: 0.10;
+            transition: opacity 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+
+        .feature-icon {
+            background: var(--gradient);
+            color: #fff;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 8px 0 rgba(56,189,248,0.08);
+            transition: var(--transition);
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.08);
+        }
+
+        .feature h3 {
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+        }
+
+        .feature p {
+            color: var(--muted);
+        }
+
+        /* Libraries section with filtering and search */
+        .search-container {
+            margin: 2rem auto 3rem;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--card);
+            color: var(--foreground);
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--foreground);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .libraries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+
+        .library-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .library-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .library-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            opacity: 0.10;
+            transition: opacity 0.3s;
+        }
+
+        .library-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: var(--shadow-lg);
+        }
+
+
+        .library-icon {
+            background: var(--gradient);
+            color: #fff;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.1rem;
+            font-size: 1.3rem;
+            box-shadow: 0 2px 8px 0 rgba(56,189,248,0.08);
+            transition: var(--transition);
+        }
+
+        .library-card:hover .library-icon {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .library-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .library-card p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .library-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .library-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .library-tag {
+            padding: 0.25rem 0.75rem;
+            background: var(--background);
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .library-link {
+            margin-top: auto;
+        }
+
+        /* Code examples with tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius);
+            color: var(--muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--background);
+            color: var(--foreground);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .code-snippet {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 3rem 0;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .code-snippet:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .code-snippet pre {
+            margin: 0;
+            font-family: 'Fira Code', monospace;
+            line-height: 1.5;
+        }
+
+        .code-snippet code {
+            color: var(--foreground);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.5rem;
+            cursor: pointer;
+            color: var(--muted);
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Newsletter section */
+
+        .newsletter {
+            background: var(--gradient);
+            border-radius: var(--radius);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: #fff;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.08);
+            transform: rotate(30deg);
+            animation: shine 5s infinite linear;
+            z-index: 1;
+        }
+
+        .newsletter > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .newsletter p {
+            margin-bottom: 2rem;
+            opacity: 0.93;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 0.875rem 1rem;
+            border: none;
+            border-radius: var(--radius) 0 0 var(--radius);
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 0 1.5rem;
+            background: var(--foreground);
+            color: #fff;
+            border: none;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1.5rem;
+            margin-top: 5rem;
+            box-shadow: 0 -2px 8px 0 rgba(34,46,58,0.04);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+
+        .footer-column h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.18rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 0;
+            width: 28px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--muted);
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.98rem;
+        }
+
+        /* Back to top button */
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            background: var(--gradient);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: var(--card);
+            z-index: 1000;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 500;
+            font-size: 1.2rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        @keyframes shine {
+            from { transform: translateX(-100%) rotate(30deg); }
+            to { transform: translateX(100%) rotate(30deg); }
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: var(--foreground);
+            color: var(--background);
+            text-align: center;
+            border-radius: var(--radius);
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--foreground) transparent transparent transparent;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            .hero {
+                padding: 5rem 0 3rem;
+            }
+            .features, .libraries-grid {
+                gap: 1.2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 3.5rem 0 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .libraries-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-input, .newsletter-btn {
+                border-radius: var(--radius);
+                width: 100%;
+            }
+            .newsletter-btn {
+                margin-top: 1rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            .stat-card {
+                padding: 1.2rem 0.7rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.3rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .btn, .btn-outline {
+                font-size: 0.95rem;
+                padding: 0.7rem 1.1rem;
+            }
+            .stat-number {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Shadcn UI Ecosystem</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#libraries">Libraries</a>
+                    <a href="#features">Features</a>
+                    <a href="#code">Examples</a>
+                    <a href="#stats">Stats</a>
+                    <a href="#footer">Resources</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#" class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Shadcn UI</span>
+            </a>
+            <button class="theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="mobile-menu-btn" id="closeMobileMenu" aria-label="Close menu" style="font-size:1.5rem;background:none;border:none;color:var(--foreground);margin-left:1rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#">Home</a>
+            <a href="#libraries">Libraries</a>
+            <a href="#features">Features</a>
+            <a href="#code">Examples</a>
+            <a href="#stats">Stats</a>
+            <a href="#footer">Resources</a>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Build Faster with <span style="background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Professional React UI</span></h1>
+            <p>Discover next-gen component libraries built on Shadcn UI. Supercharge your workflow with beautiful, accessible, and customizable React components for modern teams.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top:1.2rem;">
+                <a href="#libraries" class="btn" style="box-shadow:0 4px 16px 0 rgba(37,99,235,0.08);">
+                    <i class="fas fa-rocket"></i>
+                    Explore Libraries
+                </a>
+                <a href="#code" class="btn btn-outline">
+                    <i class="fas fa-code"></i>
+                    View Examples
+                </a>
+            </div>
+        </section>
+
+        <section id="stats">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="libCount">0</div>
+                    <div class="stat-label">Libraries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="componentCount">0</div>
+                    <div class="stat-label">Components</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="downloadCount">0</div>
+                    <div class="stat-label">Weekly Downloads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="userCount">0</div>
+                    <div class="stat-label">Active Developers</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="section-title">
+                <h2>Why Choose Shadcn-Based Libraries?</h2>
+                <p>These libraries extend Shadcn UI's foundation with enhanced functionality, better customization, and improved developer experience.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Seamless Integration</h3>
+                    <p>Easy to integrate with your existing React projects and frameworks like Next.js.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Enhanced Customization</h3>
+                    <p>More customization options and theming capabilities than the base Shadcn UI.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Performance Optimized</h3>
+                    <p>Built with performance in mind, ensuring fast load times and smooth interactions.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Fully Responsive</h3>
+                    <p>All components are designed to work flawlessly across all device sizes.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3>Accessibility First</h3>
+                    <p>Built with accessibility in mind, following WCAG guidelines for inclusive design.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>Regular Updates</h3>
+                    <p>Active maintenance and regular updates with new components and features.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="libraries">
+            <div class="section-title">
+                <h2>Featured Component Libraries</h2>
+                <p>Explore the top libraries that build upon Shadcn UI to provide enhanced functionality.</p>
+            </div>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="librarySearch" placeholder="Search libraries...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="popular">Popular</button>
+                <button class="filter-btn" data-filter="animation">Animation</button>
+                <button class="filter-btn" data-filter="data">Data Display</button>
+                <button class="filter-btn" data-filter="form">Form Elements</button>
+                <button class="filter-btn" data-filter="layout">Layout</button>
+            </div>
+
+            <div class="libraries-grid" id="librariesContainer">
+                <div class="library-card" data-tags="popular,animation,form">
+                    <div class="library-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <div class="library-meta">
+                        <span class="tooltip"><i class="fas fa-star"></i> 4.8<span class="tooltip-text">Rating</span></span>
+                        <span class="tooltip"><i class="fas fa-download"></i> 12K<span class="tooltip-text">Weekly Downloads</span></span>
+                    </div>
+                    <h3>Magic UI</h3>
+                    <p>A fully customizable component library built on top of Shadcn/UI. Offers beautiful, accessible, and production-ready components.</p>
+                    <div class="library-tags">
+                        <span class="library-tag">Animation</span>
+                        <span class="library-tag">Form</span>
+                        <span class="library-tag">Popular</span>
+                    </div>
+                    <div class="library-link">
+                        <a href="https://magicui.design" target="_blank" class="btn btn-outline">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card" data-tags="animation,layout">
+                    <div class="library-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="library-meta">
+                        <span class="tooltip"><i class="fas fa-star"></i> 4.6<span class="tooltip-text">Rating</span></span>
+                        <span class="tooltip"><i class="fas fa-download"></i> 8.5K<span class="tooltip-text">Weekly Downloads</span></span>
+                    </div>
+                    <h3>Prism UI</h3>
+                    <p>A modern UI kit designed for building foundations with a focus on animations and unique design elements.</p>
+                    <div class="library-tags">
+                        <span class="library-tag">Animation</span>
+                        <span class="library-tag">Layout</span>
+                    </div>
+                    <div class="library-link">
+                        <a href="https://prismui.tech" target="_blank" class="btn btn-outline">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+                <div class="library-card" data-tags="form,data">
+                    <div class="library-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="library-meta">
+                        <span class="tooltip"><i class="fas fa-star"></i> 4.5<span class="tooltip-text">Rating</span></span>
+                        <span class="tooltip"><i class="fas fa-download"></i> 7.3K<span class="tooltip-text">Weekly Downloads</span></span>
+                    </div>
+                    <h3>Formulate UI</h3>
+                    <p>Advanced form components and data collection elements with built-in validation and accessibility.</p>
+                    <div class="library-tags">
+                        <span class="library-tag">Form</span>
+                        <span class="library-tag">Data</span>
+                    </div>
+                    <div class="library-link">
+                        <a href="#" class="btn btn-outline" title="Official site currently unavailable">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card" data-tags="animation,popular">
+                    <div class="library-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <div class="library-meta">
+                        <span class="tooltip"><i class="fas fa-star"></i> 4.9<span class="tooltip-text">Rating</span></span>
+                        <span class="tooltip"><i class="fas fa-download"></i> 15K<span class="tooltip-text">Weekly Downloads</span></span>
+                    </div>
+                    <h3>Spark UI</h3>
+                    <p>Beautiful animated components and micro-interactions to make your applications come alive.</p>
+                    <div class="library-tags">
+                        <span class="library-tag">Animation</span>
+                        <span class="library-tag">Popular</span>
+                    </div>
+                    <div class="library-link">
+                        <a href="https://sparkui.dev" target="_blank" class="btn btn-outline">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="library-card" data-tags="layout">
+                    <div class="library-icon">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div class="library-meta">
+                        <span class="tooltip"><i class="fas fa-star"></i> 4.4<span class="tooltip-text">Rating</span></span>
+                        <span class="tooltip"><i class="fas fa-download"></i> 6.2K<span class="tooltip-text">Weekly Downloads</span></span>
+                    </div>
+                    <h3>Grid Pro</h3>
+                    <p>Advanced grid systems and layout components for creating complex responsive designs with ease.</p>
+                    <div class="library-tags">
+                        <span class="library-tag">Layout</span>
+                    </div>
+                    <div class="library-link">
+                        <a href="https://gridpro.dev" target="_blank" class="btn btn-outline">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="code">
+            <div class="section-title">
+                <h2>Code Examples</h2>
+                <p>See how easy it is to implement components from these enhanced libraries.</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="magic">Magic UI</button>
+                <button class="tab" data-tab="spark">Spark UI</button>
+                <button class="tab" data-tab="formulate">Formulate UI</button>
+            </div>
+
+            <div class="tab-content active" id="magic-tab">
+                <div class="code-snippet">
+                    <button class="copy-btn" title="Copy code">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <pre><code>import { AnimatedButton } from '@magicui/react'
+import { useForm } from 'react-hook-form'
+
+export default function ContactForm() {
+  const { register, handleSubmit } = useForm()
+  
+  const onSubmit = (data) => {
+    console.log(data)
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit(onSubmit)} className="space-y-4"&gt;
+      &lt;div&gt;
+        &lt;label htmlFor="name" className="block text-sm font-medium"&gt;Name&lt;/label&gt;
+        &lt;input 
+          {...register('name')} 
+          className="w-full px-3 py-2 border rounded-md" 
+          id="name" 
+        /&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;label htmlFor="email" className="block text-sm font-medium"&gt;Email&lt;/label&gt;
+        &lt;input 
+          {...register('email')} 
+          type="email" 
+          className="w-full px-3 py-2 border rounded-md" 
+          id="email" 
+        /&gt;
+      &lt;/div&gt;
+      &lt;AnimatedButton 
+        type="submit" 
+        animation="pulse"
+        className="bg-primary text-white px-4 py-2 rounded-md"
+      &gt;
+        Submit
+      &lt;/AnimatedButton&gt;
+    &lt;/form&gt;
+  )
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="tab-content" id="spark-tab">
+                <div class="code-snippet">
+                    <button class="copy-btn" title="Copy code">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <pre><code>import { SparkleCard, FloatingElements } from '@sparkui/react'
+
+export default function FeatureCard() {
+  return (
+    &lt;SparkleCard 
+      className="p-6 rounded-xl border"
+      hoverEffect="glow"
+    &gt;
+      &lt;FloatingElements count={5} /&gt;
+      &lt;div className="relative z-10"&gt;
+        &lt;h3 className="text-xl font-semibold mb-2"&gt;Enhanced Card&lt;/h3&gt;
+        &lt;p className="text-muted-foreground"&gt;
+          This card has beautiful floating elements and a glow effect on hover.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/SparkleCard&gt;
+  )
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="tab-content" id="formulate-tab">
+                <div class="code-snippet">
+                    <button class="copy-btn" title="Copy code">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <pre><code>import { AdvancedInput, FormField } from '@formulateui/react'
+
+export default function SubscriptionForm() {
+  return (
+    &lt;form className="space-y-4"&gt;
+      &lt;FormField
+        name="email"
+        label="Email Address"
+        description="We'll never share your email with anyone else."
+        rules={{ required: true, pattern: /^\S+@\S+$/i }}
+      &gt;
+        &lt;AdvancedInput 
+          type="email" 
+          placeholder="Enter your email"
+          validationMode="live"
+        /&gt;
+      &lt;/FormField&gt;
+      
+      &lt;FormField
+        name="password"
+        label="Password"
+        rules={{ required: true, minLength: 8 }}
+      &gt;
+        &lt;AdvancedInput 
+          type="password" 
+          placeholder="Create a password"
+          showStrengthIndicator
+        /&gt;
+      &lt;/FormField&gt;
+      
+      &lt;button type="submit" className="btn btn-primary"&gt;
+        Subscribe
+      &lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Stay Updated with New Libraries</h2>
+            <p>Subscribe to our newsletter to get notified about new component libraries and updates.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shadcn UI Ecosystem</h3>
+                    <p>Discover the best component libraries built on top of Shadcn UI to enhance your development experience.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-book"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> Tutorials</a></li>
+                        <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-newspaper"></i> Changelog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Community</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                        <li><a href="#"><i class="fab fa-discord"></i> Discord</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-stack-overflow"></i> Stack Overflow</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-cookie"></i> Cookie Policy</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale"></i> Licensing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Shadcn UI Ecosystem. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference or respect OS preference
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            htmlElement.classList.remove('dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            mobileThemeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                mobileThemeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenuBtn = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            overlay.classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('visible');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+        overlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu when clicking on links
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-links a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Animated counters
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const updateCounter = () => {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.ceil(start).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            };
+            updateCounter();
+        }
+
+        // Start counters when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('libCount'), 25, 2000);
+                    animateCounter(document.getElementById('componentCount'), 478, 2000);
+                    animateCounter(document.getElementById('downloadCount'), 125000, 2000);
+                    animateCounter(document.getElementById('userCount'), 38500, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.getElementById('stats'));
+
+        // Library filtering and search
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const libraryCards = document.querySelectorAll('.library-card');
+        const searchInput = document.getElementById('librarySearch');
+
+        // Filter libraries based on tag
+        function filterLibraries(filter) {
+            libraryCards.forEach(card => {
+                const tags = card.getAttribute('data-tags').split(',');
+                if (filter === 'all' || tags.includes(filter)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search functionality
+        function searchLibraries(query) {
+            const searchTerm = query.toLowerCase();
+            libraryCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const tags = card.getAttribute('data-tags').toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || tags.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Set up filter button event listeners
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                filterLibraries(button.getAttribute('data-filter'));
+            });
+        });
+
+        // Set up search input event listener
+        searchInput.addEventListener('input', () => {
+            searchLibraries(searchInput.value);
+        });
+
+        // Tab functionality for code examples
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Copy code functionality
+        const copyButtons = document.querySelectorAll('.copy-btn');
+        
+        copyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const codeBlock = button.nextElementSibling;
+                const codeText = codeBlock.textContent;
+                
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const originalIcon = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check"></i>';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalIcon;
+                    }, 2000);
+                });
+            });
+        });
+
+
+        // Animate library cards on scroll and add hover pop effect
+        const libraryObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        libraryCards.forEach(card => {
+            libraryObserver.observe(card);
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.025) translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Newsletter form submission with animated feedback
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            const btn = newsletterForm.querySelector('button');
+            btn.textContent = 'Subscribed!';
+            btn.style.background = 'var(--success)';
+            setTimeout(() => {
+                btn.textContent = 'Subscribe';
+                btn.style.background = 'var(--foreground)';
+            }, 2000);
+            emailInput.value = '';
+        });
+    </script>
+</body>
+</html>
